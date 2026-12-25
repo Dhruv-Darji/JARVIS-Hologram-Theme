@@ -1,0 +1,57 @@
+{
+  "id": "jarvis-hologram",
+  "label": "J.A.R.V.I.S. Hologram",
+  "mode": "dark",
+  "seeds": {
+    "background": "#0a0e17",
+    "foreground": "#f5e8ce",
+    "primary": "#f59e0b",
+    "primaryForeground": "#0a0e17",
+    "codeForeground": "#fcd34d",
+    "sidebar": "#070a12",
+    "sidebarStrong": "#05070d",
+    "card": "#111827",
+    "cardStrong": "#0d1320",
+    "homeGlow": "#f59e0b2e",
+    "border": "#f59e0b28",
+    "borderStrong": "#f59e0b48",
+    "cardBorder": "#f59e0b36",
+    "cardBorderStrong": "#f59e0b5c",
+    "link": "#fbbf24",
+    "success": "#34d399",
+    "warning": "#fb923c",
+    "error": "#f87171"
+  },
+  "syntax": {
+    "comment": "#8b98ad",
+    "punctuation": "#cbd5e1",
+    "property": "#fcd34d",
+    "deleted": "#f87171",
+    "inserted": "#34d399",
+    "tag": "#fb923c",
+    "constant": "#fde68a",
+    "number": "#fdba74",
+    "string": "#86efac",
+    "attrName": "#fbbf24",
+    "builtin": "#38bdf8",
+    "operator": "#f59e0b",
+    "variable": "#f5e8ce",
+    "attrValue": "#86efac",
+    "keyword": "#f59e0b",
+    "function": "#60a5fa",
+    "className": "#fcd34d",
+    "regex": "#fb923c"
+  },
+  "wallpapers": {
+    "home": {
+      "src": "assets/jarvis-home.svg",
+      "rendering": "auto",
+      "opacity": 0.95
+    },
+    "chat": {
+      "src": "assets/jarvis-chat.svg",
+      "rendering": "auto",
+      "opacity": 0.68
+    }
+  }
+}

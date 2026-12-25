@@ -1,0 +1,127 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <radialGradient id="bg-glow" cx="50%" cy="33%" r="52%">
+      <stop offset="0%" stop-color="#f59e0b" stop-opacity="0.26"/>
+      <stop offset="26%" stop-color="#d97706" stop-opacity="0.11"/>
+      <stop offset="62%" stop-color="#0a0e17" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="core-glow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#fffbeb" stop-opacity="0.98"/>
+      <stop offset="22%" stop-color="#fde68a" stop-opacity="0.72"/>
+      <stop offset="52%" stop-color="#f59e0b" stop-opacity="0.30"/>
+      <stop offset="100%" stop-color="#f59e0b" stop-opacity="0"/>
+    </radialGradient>
+    <filter id="glow-sm" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="2.5" result="b"/>
+      <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <filter id="glow-md" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="6.5" result="b1"/>
+      <feGaussianBlur stdDeviation="2.2" result="b2"/>
+      <feMerge><feMergeNode in="b1"/><feMergeNode in="b2"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <style>
+      .spin-slow { transform-origin: 800px 295px; animation: cw 56s linear infinite; }
+      .spin-med-ccw { transform-origin: 800px 295px; animation: ccw 32s linear infinite; }
+      .spin-inner-cw { transform-origin: 800px 295px; animation: cw 16s linear infinite; }
+      .orbit-a { transform-origin: 800px 295px; animation: orbA 12s ease-in-out infinite alternate; }
+      .orbit-b { transform-origin: 800px 295px; animation: orbB 15s ease-in-out infinite alternate; }
+      .pulse-core { transform-origin: 800px 295px; animation: coreP 2.8s ease-in-out infinite; }
+      .pulse-nodes { animation: nodeP 3.4s ease-in-out infinite; }
+      .hud-pulse { animation: hudP 3.2s ease-in-out infinite; }
+      @keyframes cw { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+      @keyframes ccw { from { transform: rotate(360deg); } to { transform: rotate(0deg); } }
+      @keyframes orbA { from { transform: rotate(-16deg) scaleY(0.95); opacity: 0.45; } to { transform: rotate(14deg) scaleY(1.04); opacity: 0.85; } }
+      @keyframes orbB { from { transform: rotate(28deg) scaleX(0.96); opacity: 0.4; } to { transform: rotate(-18deg) scaleX(1.03); opacity: 0.78; } }
+      @keyframes coreP { 0%, 100% { transform: scale(0.94); opacity: 0.86; } 50% { transform: scale(1.07); opacity: 1; } }
+      @keyframes nodeP { 0%, 100% { opacity: 0.5; } 50% { opacity: 1; } }
+      @keyframes hudP { 0%, 100% { opacity: 0.72; } 50% { opacity: 1; } }
+      .hud-title { font-family: "Segoe UI", "Consolas", monospace; font-size: 20px; font-weight: 600; letter-spacing: 7px; fill: #fde68a; }
+      .hud-sub { font-family: "Segoe UI", "Consolas", monospace; font-size: 9.5px; letter-spacing: 3px; fill: #f59e0b; opacity: 0.85; }
+      @media (prefers-reduced-motion: reduce) {
+        .spin-slow, .spin-med-ccw, .spin-inner-cw, .orbit-a, .orbit-b,
+        .pulse-core, .pulse-nodes, .hud-pulse { animation: none; }
+      }
+    </style>
+  </defs>
+
+  <!-- Clean dark Stark-lab canvas -->
+  <rect width="1600" height="900" fill="#0a0e17"/>
+  <rect width="1600" height="900" fill="url(#bg-glow)"/>
+
+  <!-- Outer dial ring + 12 clean precision HUD tick marks -->
+  <g class="spin-slow" filter="url(#glow-sm)">
+    <circle cx="800" cy="295" r="286" fill="none" stroke="#f59e0b" stroke-width="1.2" stroke-opacity="0.24" stroke-dasharray="28 24 6 24"/>
+    <circle cx="800" cy="295" r="250" fill="none" stroke="#fbbf24" stroke-width="2.4" stroke-opacity="0.54" stroke-dasharray="140 52 38 48 190 68"/>
+    <g stroke="#fbbf24" stroke-width="1.8" stroke-opacity="0.58" stroke-linecap="round">
+      <line x1="800" y1="30" x2="800" y2="9"/>
+      <line x1="932.5" y1="65.5" x2="943" y2="47.3"/>
+      <line x1="1029.5" y1="162.5" x2="1047.7" y2="152"/>
+      <line x1="1065" y1="295" x2="1086" y2="295"/>
+      <line x1="1029.5" y1="427.5" x2="1047.7" y2="438"/>
+      <line x1="932.5" y1="524.5" x2="943" y2="542.7"/>
+      <line x1="800" y1="560" x2="800" y2="581"/>
+      <line x1="667.5" y1="524.5" x2="657" y2="542.7"/>
+      <line x1="570.5" y1="427.5" x2="552.3" y2="438"/>
+      <line x1="535" y1="295" x2="514" y2="295"/>
+      <line x1="570.5" y1="162.5" x2="552.3" y2="152"/>
+      <line x1="667.5" y1="65.5" x2="657" y2="47.3"/>
+    </g>
+  </g>
+
+  <!-- Two clean tilted 3D orbital ellipses for depth without clutter -->
+  <g class="orbit-a" filter="url(#glow-sm)">
+    <ellipse cx="800" cy="295" rx="268" ry="118" fill="none" stroke="#fbbf24" stroke-width="1.5" stroke-opacity="0.52" stroke-dasharray="76 28 16 22"/>
+  </g>
+  <g class="orbit-b" filter="url(#glow-sm)">
+    <ellipse cx="800" cy="295" rx="134" ry="262" fill="none" stroke="#fde68a" stroke-width="1.4" stroke-opacity="0.46" stroke-dasharray="62 24 14 20"/>
+  </g>
+
+  <!-- Mid counter-rotating architectural arcs -->
+  <g class="spin-med-ccw" filter="url(#glow-sm)">
+    <circle cx="800" cy="295" r="204" fill="none" stroke="#fde68a" stroke-width="2.6" stroke-opacity="0.62" stroke-dasharray="106 42 20 34"/>
+    <circle cx="800" cy="295" r="168" fill="none" stroke="#f59e0b" stroke-width="1.3" stroke-opacity="0.38" stroke-dasharray="8 16"/>
+    <circle cx="800" cy="295" r="144" fill="none" stroke="#fbbf24" stroke-width="1.8" stroke-opacity="0.5" stroke-dasharray="68 32"/>
+  </g>
+
+  <!-- Inner fast ring with clean glowing node markers -->
+  <g class="spin-inner-cw" filter="url(#glow-sm)">
+    <circle cx="800" cy="295" r="112" fill="none" stroke="#fde68a" stroke-width="2.6" stroke-opacity="0.74" stroke-dasharray="64 28 14 22"/>
+    <circle cx="800" cy="295" r="82" fill="none" stroke="#f59e0b" stroke-width="1.5" stroke-opacity="0.58" stroke-dasharray="28 16"/>
+    <circle cx="912" cy="295" r="3.4" fill="#fffbeb"/>
+    <circle cx="688" cy="295" r="3.4" fill="#fffbeb"/>
+    <circle cx="800" cy="183" r="3" fill="#fde68a"/>
+    <circle cx="800" cy="407" r="3" fill="#fde68a"/>
+  </g>
+
+  <!-- Subtle outer glowing node accents -->
+  <g class="pulse-nodes" filter="url(#glow-sm)">
+    <circle cx="1050" cy="295" r="3" fill="#fde68a"/>
+    <circle cx="550" cy="295" r="3" fill="#fde68a"/>
+    <circle cx="800" cy="45" r="3" fill="#fbbf24"/>
+    <circle cx="800" cy="545" r="3" fill="#fbbf24"/>
+    <circle cx="977" cy="118" r="2.6" fill="#fffbeb"/>
+    <circle cx="623" cy="118" r="2.6" fill="#fffbeb"/>
+    <circle cx="977" cy="472" r="2.6" fill="#fffbeb"/>
+    <circle cx="623" cy="472" r="2.6" fill="#fffbeb"/>
+  </g>
+
+  <!-- Luminous central J.A.R.V.I.S. core -->
+  <g class="pulse-core" filter="url(#glow-md)">
+    <circle cx="800" cy="295" r="96" fill="url(#core-glow)"/>
+    <circle cx="800" cy="295" r="46" fill="none" stroke="#fde68a" stroke-width="2.4" stroke-opacity="0.9"/>
+    <circle cx="800" cy="295" r="28" fill="none" stroke="#fbbf24" stroke-width="1.5" stroke-dasharray="10 7"/>
+    <circle cx="800" cy="295" r="12" fill="#fffbeb"/>
+  </g>
+
+  <!-- Personalized corner HUD labels -->
+  <g class="hud-pulse" filter="url(#glow-sm)">
+    <path d="M 42 86 L 42 40 L 96 40" fill="none" stroke="#fbbf24" stroke-width="1.5" stroke-opacity="0.72"/>
+    <text x="58" y="68" class="hud-title">J.A.R.V.I.S.</text>
+    <text x="60" y="85" class="hud-sub">MIND MATRIX // ONLINE</text>
+
+    <path d="M 1558 86 L 1558 40 L 1504 40" fill="none" stroke="#fbbf24" stroke-width="1.5" stroke-opacity="0.72"/>
+    <text x="1540" y="68" class="hud-sub" text-anchor="end">MK-I // DHRUV HUD</text>
+    <text x="1540" y="85" class="hud-sub" text-anchor="end" opacity="0.68">VOICE LINK READY</text>
+  </g>
+</svg>

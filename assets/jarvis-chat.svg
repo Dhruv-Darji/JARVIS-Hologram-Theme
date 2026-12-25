@@ -1,0 +1,87 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <radialGradient id="edge-glow-right" cx="100%" cy="50%" r="48%">
+      <stop offset="0%" stop-color="#f59e0b" stop-opacity="0.18"/>
+      <stop offset="42%" stop-color="#d97706" stop-opacity="0.06"/>
+      <stop offset="100%" stop-color="#0a0e17" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="edge-glow-left" cx="0%" cy="50%" r="40%">
+      <stop offset="0%" stop-color="#f59e0b" stop-opacity="0.10"/>
+      <stop offset="50%" stop-color="#d97706" stop-opacity="0.03"/>
+      <stop offset="100%" stop-color="#0a0e17" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="hud-line" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#fbbf24" stop-opacity="0.0"/>
+      <stop offset="18%" stop-color="#fbbf24" stop-opacity="0.35"/>
+      <stop offset="50%" stop-color="#f59e0b" stop-opacity="0.52"/>
+      <stop offset="82%" stop-color="#fbbf24" stop-opacity="0.35"/>
+      <stop offset="100%" stop-color="#fbbf24" stop-opacity="0.0"/>
+    </linearGradient>
+    <filter id="glow-sm" x="-25%" y="-25%" width="150%" height="150%">
+      <feGaussianBlur stdDeviation="2.2" result="b"/>
+      <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <style>
+      .arc-slow-cw { transform-origin: 1620px 450px; animation: cw 80s linear infinite; }
+      .arc-med-ccw { transform-origin: 1620px 450px; animation: ccw 54s linear infinite; }
+      .arc-fast-cw { transform-origin: 1620px 450px; animation: cw 34s linear infinite; }
+      .pulse-edge { animation: edgeP 4.5s ease-in-out infinite; }
+      .hud-pulse { animation: hudP 3.2s ease-in-out infinite; }
+      @keyframes cw { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+      @keyframes ccw { from { transform: rotate(360deg); } to { transform: rotate(0deg); } }
+      @keyframes edgeP { 0%, 100% { opacity: 0.55; } 50% { opacity: 0.92; } }
+      @keyframes hudP { 0%, 100% { opacity: 0.65; } 50% { opacity: 0.95; } }
+      .hud-title { font-family: "Segoe UI", "Consolas", monospace; font-size: 20px; font-weight: 600; letter-spacing: 7px; fill: #fde68a; }
+      .hud-sub { font-family: "Segoe UI", "Consolas", monospace; font-size: 9.5px; letter-spacing: 3px; fill: #f59e0b; opacity: 0.82; }
+      .hud-tiny { font-family: "Consolas", monospace; font-size: 8.5px; letter-spacing: 2px; fill: #f59e0b; opacity: 0.42; }
+      @media (prefers-reduced-motion: reduce) {
+        .arc-slow-cw, .arc-med-ccw, .arc-fast-cw, .pulse-edge, .hud-pulse { animation: none; }
+      }
+    </style>
+  </defs>
+
+  <!-- Clean, dark Stark-lab glass backdrop -->
+  <rect width="1600" height="900" fill="#0a0e17"/>
+  <rect width="1600" height="900" fill="url(#edge-glow-right)"/>
+  <rect width="1600" height="900" fill="url(#edge-glow-left)"/>
+
+  <!-- Single grand off-center J.A.R.V.I.S. hologram arc sweeping gently along the right edge -->
+  <g class="pulse-edge">
+    <g class="arc-slow-cw" filter="url(#glow-sm)">
+      <circle cx="1620" cy="450" r="540" fill="none" stroke="#f59e0b" stroke-width="1" stroke-opacity="0.18" stroke-dasharray="18 14 4 14 64 22"/>
+      <circle cx="1620" cy="450" r="490" fill="none" stroke="#fbbf24" stroke-width="1.6" stroke-opacity="0.28" stroke-dasharray="120 48 16 32 88 40"/>
+      <circle cx="1620" cy="450" r="452" fill="none" stroke="#d97706" stroke-width="1" stroke-opacity="0.22" stroke-dasharray="3 12"/>
+    </g>
+    <g class="arc-med-ccw" filter="url(#glow-sm)">
+      <circle cx="1620" cy="450" r="410" fill="none" stroke="#fde68a" stroke-width="2" stroke-opacity="0.34" stroke-dasharray="90 42 22 36 140 52"/>
+      <circle cx="1620" cy="450" r="365" fill="none" stroke="#f59e0b" stroke-width="1.2" stroke-opacity="0.28" stroke-dasharray="48 24 8 18"/>
+    </g>
+    <g class="arc-fast-cw" filter="url(#glow-sm)">
+      <circle cx="1620" cy="450" r="312" fill="none" stroke="#fbbf24" stroke-width="2.4" stroke-opacity="0.38" stroke-dasharray="60 32 14 26"/>
+      <circle cx="1620" cy="450" r="258" fill="none" stroke="#fef3c7" stroke-width="1.2" stroke-opacity="0.32" stroke-dasharray="28 18 6 14"/>
+    </g>
+  </g>
+
+  <!-- Minimal left-edge glass workstation telemetry rail -->
+  <g filter="url(#glow-sm)">
+    <line x1="42" y1="150" x2="42" y2="750" stroke="url(#hud-line)" stroke-width="1"/>
+    <line x1="36" y1="260" x2="48" y2="260" stroke="#fbbf24" stroke-opacity="0.38" stroke-width="1"/>
+    <line x1="36" y1="450" x2="52" y2="450" stroke="#fbbf24" stroke-opacity="0.52" stroke-width="1.2"/>
+    <line x1="36" y1="640" x2="48" y2="640" stroke="#fbbf24" stroke-opacity="0.38" stroke-width="1"/>
+    <text x="54" y="453" class="hud-tiny">SYNC // 01</text>
+  </g>
+
+  <!-- Clean, refined corner HUD brackets and J.A.R.V.I.S. labels -->
+  <g class="hud-pulse" filter="url(#glow-sm)">
+    <path d="M 42 86 L 42 40 L 96 40" fill="none" stroke="#fbbf24" stroke-width="1.5" stroke-opacity="0.72"/>
+    <text x="58" y="68" class="hud-title">J.A.R.V.I.S.</text>
+    <text x="60" y="85" class="hud-sub">MIND MATRIX // ONLINE</text>
+
+    <path d="M 1558 86 L 1558 40 L 1504 40" fill="none" stroke="#fbbf24" stroke-width="1.5" stroke-opacity="0.72"/>
+    <text x="1540" y="68" class="hud-sub" text-anchor="end">MK-I // DHRUV HUD</text>
+    <text x="1540" y="85" class="hud-sub" text-anchor="end" opacity="0.65">SYSTEM NOMINAL</text>
+
+    <path d="M 42 818 L 42 860 L 96 860" fill="none" stroke="#f59e0b" stroke-width="1.2" stroke-opacity="0.38"/>
+    <path d="M 1558 818 L 1558 860 L 1504 860" fill="none" stroke="#f59e0b" stroke-width="1.2" stroke-opacity="0.38"/>
+  </g>
+</svg>
