@@ -121,7 +121,7 @@
     <text x="60" y="85" class="hud-sub">MIND MATRIX // ONLINE</text>
 
     <path d="M 1558 86 L 1558 40 L 1504 40" fill="none" stroke="#fbbf24" stroke-width="1.5" stroke-opacity="0.72"/>
-    <text x="1540" y="68" class="hud-sub" text-anchor="end">MK-I // DHRUV HUD</text>
+    <text x="1540" y="68" class="hud-sub" text-anchor="end">MK-I // CORE HUD</text>
     <text x="1540" y="85" class="hud-sub" text-anchor="end" opacity="0.68">VOICE LINK READY</text>
   </g>
 </svg>

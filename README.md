@@ -1,34 +1,60 @@
-# J.A.R.V.I.S. Hologram — Antigravity Theme
+﻿# J.A.R.V.I.S. Hologram — Antigravity Theme
 
-A sleek dark UI theme plugin for **Antigravity** inspired by the J.A.R.V.I.S. hologram aesthetic from *Avengers: Age of Ultron*.
+A sleek dark UI theme plugin for **Antigravity** inspired by the J.A.R.V.I.S. hologram aesthetic from *Avengers: Age of Ultron*. Built with pure CSS-animated SVG wallpapers (zero JavaScript, no external dependencies).
+
+## Preview
+
+### Home View
+![J.A.R.V.I.S. Hologram Home Preview](assets/jarvis-home.svg)
+
+### Chat View
+![J.A.R.V.I.S. Hologram Chat Preview](assets/jarvis-chat.svg)
 
 ## Features
-- **Dark Stark-lab palette** (`#0a0e17` background, `#111827` cards, warm amber `#f59e0b` accents, champagne `#f5e8ce` body copy)
-- **Coordinated syntax highlighting** tuned for readability and WCAG contrast
-- **Animated SVG wallpapers (zero JS, pure CSS `@keyframes`)**:
+- **Dark Stark-lab palette** designed for high readability and strong contrast
+- **Coordinated syntax highlighting** tuned for code blocks and inline code
+- **Two tailored animated SVG wallpapers:**
   - **Home (`assets/jarvis-home.svg`):** Balanced glowing J.A.R.V.I.S. sphere with precision dial ticks, tilted 3D orbital ellipses, counter-rotating arcs, and node markers positioned cleanly above the greeting pill.
-  - **Chat (`assets/jarvis-chat.svg`):** Sleek glass HUD with a single off-center sweeping arc on the right edge, minimal left telemetry rail, and a clean dark center so conversation text stays crisp.
-- **Reduced-motion friendly:** Automatically pauses animations when `prefers-reduced-motion: reduce` is enabled.
+  - **Chat (`assets/jarvis-chat.svg`):** Minimal glass HUD with a single off-center sweeping arc along the right edge, subtle left telemetry rail, and a clean dark center so conversation text stays crisp.
+- **Reduced-motion friendly:** Animations automatically pause when `prefers-reduced-motion: reduce` is enabled.
+- **Universal HUD labels:** Generic `J.A.R.V.I.S. // MIND MATRIX` and `MK-I // CORE HUD` labels ready for anyone to use or customize.
+
+## Color Palette
+| Token | Hex | Purpose |
+| --- | --- | --- |
+| `background` | `#0a0e17` | Main dark canvas |
+| `sidebar` | `#070a12` | Navigation sidebar |
+| `card` | `#111827` | Cards, composer & user prompts |
+| `foreground` | `#f5e8ce` | Primary text |
+| `primary` | `#f59e0b` | Amber-gold accent |
+| `link` | `#fbbf24` | Links & highlights |
+| `codeForeground` | `#fcd34d` | Inline code |
 
 ## Installation
-Clone this repository into your global Antigravity plugins folder:
+
+Clone this repository directly into your global Antigravity plugins folder:
 
 ### Windows (PowerShell)
 ```powershell
-git clone <YOUR_REPO_URL> "$env:USERPROFILE\.gemini\config\plugins\jarvis-hologram"
+git clone https://github.com/Dhruv-Darji/JARVIS-Hologram-Theme.git "$env:USERPROFILE\.gemini\config\plugins\jarvis-hologram"
 ```
 
 ### macOS / Linux
 ```bash
-git clone <YOUR_REPO_URL> ~/.gemini/config/plugins/jarvis-hologram
+git clone https://github.com/Dhruv-Darji/JARVIS-Hologram-Theme.git ~/.gemini/config/plugins/jarvis-hologram
 ```
 
-Then in Antigravity:
-1. Open **Settings > Appearance > Preset** (or the **Themes** section of the plugin card).
+Then activate it in Antigravity:
+1. Open **Settings > Appearance > Preset** (or the **Themes** card for the plugin).
 2. Select **J.A.R.V.I.S. Hologram** and click **Apply**.
+3. Open a **New chat** to view the Home sphere, or any conversation to see the Chat HUD.
 
 ## Customizing the Corner Labels
-Edit the `<text>` elements near the bottom of `assets/jarvis-home.svg` and `assets/jarvis-chat.svg` to personalize the top-left title/subtitle and top-right HUD tag.
+To personalize the HUD text with your own name, version, or status, edit the `<text>` tags near the bottom of:
+- `assets/jarvis-home.svg`
+- `assets/jarvis-chat.svg`
 
-## Credits
-Created by Dhruv (`MK-I // DHRUV HUD`).
+Changes refresh automatically in Antigravity.
+
+## License
+Open for personal use and customization.
