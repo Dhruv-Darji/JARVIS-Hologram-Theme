@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice">
+﻿<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice">
   <defs>
     <radialGradient id="bg-glow" cx="50%" cy="33%" r="52%">
       <stop offset="0%" stop-color="#f59e0b" stop-opacity="0.26"/>
@@ -114,14 +114,14 @@
     <circle cx="800" cy="295" r="12" fill="#fffbeb"/>
   </g>
 
-  <!-- Personalized corner HUD labels -->
+  <!-- Personalized corner HUD labels (safe-zone padded to avoid clipping across aspect ratios) -->
   <g class="hud-pulse" filter="url(#glow-sm)">
-    <path d="M 42 86 L 42 40 L 96 40" fill="none" stroke="#fbbf24" stroke-width="1.5" stroke-opacity="0.72"/>
-    <text x="58" y="68" class="hud-title">J.A.R.V.I.S.</text>
-    <text x="60" y="85" class="hud-sub">MIND MATRIX // ONLINE</text>
+    <path d="M 64 148 L 64 102 L 118 102" fill="none" stroke="#fbbf24" stroke-width="1.5" stroke-opacity="0.72"/>
+    <text x="80" y="130" class="hud-title">J.A.R.V.I.S.</text>
+    <text x="82" y="147" class="hud-sub">MIND MATRIX // ONLINE</text>
 
-    <path d="M 1558 86 L 1558 40 L 1504 40" fill="none" stroke="#fbbf24" stroke-width="1.5" stroke-opacity="0.72"/>
-    <text x="1540" y="68" class="hud-sub" text-anchor="end">MK-I // CORE HUD</text>
-    <text x="1540" y="85" class="hud-sub" text-anchor="end" opacity="0.68">VOICE LINK READY</text>
+    <path d="M 1536 148 L 1536 102 L 1482 102" fill="none" stroke="#fbbf24" stroke-width="1.5" stroke-opacity="0.72"/>
+    <text x="1518" y="130" class="hud-sub" text-anchor="end">MK-I // CORE HUD</text>
+    <text x="1518" y="147" class="hud-sub" text-anchor="end" opacity="0.68">VOICE LINK READY</text>
   </g>
 </svg>
