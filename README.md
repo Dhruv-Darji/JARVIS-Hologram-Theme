@@ -1,6 +1,13 @@
 ﻿# J.A.R.V.I.S. Hologram — Antigravity Theme
 
-A sleek dark UI theme plugin for **Antigravity** inspired by the J.A.R.V.I.S. hologram aesthetic from *Avengers: Age of Ultron*. Built with pure CSS-animated SVG wallpapers (zero JavaScript, no external dependencies).
+![Antigravity Theme](https://img.shields.io/badge/Antigravity-UI%20Theme-f59e0b?style=flat-square)
+![Mode](https://img.shields.io/badge/Mode-Dark-0a0e17?style=flat-square)
+![Animation](https://img.shields.io/badge/Animation-Pure%20CSS%20SVG-fbbf24?style=flat-square)
+![License](https://img.shields.io/badge/License-MIT-34d399?style=flat-square)
+
+A sleek dark UI theme plugin for **Antigravity** inspired by the J.A.R.V.I.S. hologram aesthetic from *Avengers: Age of Ultron*. Built with pure CSS-animated SVG wallpapers—zero JavaScript, lightweight, and easy to customize.
+
+> If you enjoy this theme, feel free to leave a **Star** so more people can discover it!
 
 ## Preview
 
@@ -11,7 +18,7 @@ A sleek dark UI theme plugin for **Antigravity** inspired by the J.A.R.V.I.S. ho
 ![J.A.R.V.I.S. Hologram Chat Preview](assets/jarvis-chat.svg)
 
 ## Features
-- **Dark Stark-lab palette** designed for high readability and strong contrast
+- **Dark Stark-lab palette** designed for comfortable long coding sessions and strong contrast
 - **Coordinated syntax highlighting** tuned for code blocks and inline code
 - **Two tailored animated SVG wallpapers:**
   - **Home (`assets/jarvis-home.svg`):** Balanced glowing J.A.R.V.I.S. sphere with precision dial ticks, tilted 3D orbital ellipses, counter-rotating arcs, and node markers positioned cleanly above the greeting pill.
@@ -56,5 +63,8 @@ To personalize the HUD text with your own name, version, or status, edit the `<t
 
 Changes refresh automatically in Antigravity.
 
+## Contributing
+Issues and pull requests are welcome! Feel free to fork, tweak the color palette or animations, and share your own variations.
+
 ## License
-Open for personal use and customization.
+Released under the [MIT License](LICENSE).
